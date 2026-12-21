@@ -10,6 +10,13 @@ spec:
       command:
         - cat
       tty: true
+      resources:
+        requests:
+          cpu: 500m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 1Gi
       volumeMounts:
         - name: m2
           mountPath: /root/.m2/
@@ -18,6 +25,13 @@ spec:
       command:
         - cat
       tty: true
+      resources:
+        requests:
+          cpu: 250m
+          memory: 256Mi
+        limits:
+          cpu: 500m
+          memory: 1Gi
       volumeMounts:
         - mountPath: /var/run
           name: docker-sock
@@ -28,11 +42,45 @@ spec:
       command:
         - cat
       tty: true
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
     - name: licensefinder
       image: licensefinder/license_finder
       command:
         - cat
       tty: true
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+        limits:
+          cpu: 500m
+          memory: 1Gi
+    - name: kaniko
+      image: gcr.io/kaniko-project/executor:latest
+      imagePullPolicy: Always
+      env:
+        - name: container
+          value: docker
+      command:
+        - sleep
+      args:
+        - 99d
+      resources:
+        requests:
+          cpu: 500m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 2Gi
+      volumeMounts:
+        - name: jenkins-docker-cfg
+          mountPath: /kaniko/.docker
   volumes:
     - name: m2
       hostPath:
@@ -43,3 +91,11 @@ spec:
     - name: trivycache
       hostPath:
         path: /tmp/trivycache/
+    - name: jenkins-docker-cfg
+      projected:
+        sources:
+          - secret:
+              name: regcred
+              items:
+                - key: .dockerconfigjson
+                  path: config.json
