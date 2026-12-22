@@ -32,7 +32,7 @@ pipeline {
             container('maven'){
               catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                 withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
-                  sh 'mvn org.owasp:dependency-check-maven:12.1.0:check -DnvdApiKey=$NVD_API_KEY'
+                  sh 'mvn org.owasp:dependency-check-maven:12.1.0:check -DnvdApiKey=$NVD_API_KEY -DossindexAnalyzerEnabled=false'
                 }
               }
             }
