@@ -89,6 +89,24 @@ pipeline {
         }
       }
     }
+    stage('Image Analysis') {
+      parallel {
+        stage('Image Linting') {
+          steps {
+            container('docker-tools') {
+              sh 'dockle docker.io/mondfuchs/dso-demo'
+            }
+          }
+        }
+        stage('Image Scan') {
+          steps {
+            container('trivy') {
+              sh 'trivy image --cache-dir /tmp/trivycache/ --timeout 10m --exit-code 1 mondfuchs/dso-demo'
+            }
+          }
+        }
+      }
+    }
 
     stage('Deploy to Dev') {
       steps {
