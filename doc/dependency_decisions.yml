@@ -70,3 +70,45 @@
     :versions:
     - 1.3.5
     :when: 2020-05-31 15:29:53.045616000 Z
+- - :permit
+  - Eclipse 2.0
+  - :who: 
+    :why: Gleiche Lizenz wie Eclipse Public License v2.0 (SPDX-Name EPL-2.0)
+    :versions: []
+    :when: 2026-12-22 13:22:12.036329680 Z
+- - :permit
+  - Eclipse Distribution License - v 1.0
+  - :who: 
+    :why: Gleiche Lizenz wie EDL 1.0
+    :versions: []
+    :when: 2026-12-22 13:22:12.550902791 Z
+- - :unapprove
+  - logback-core
+  - :who: 
+    :why: 
+    :versions: []
+    :when: 2026-12-22 13:22:13.097909250 Z
+- - :unapprove
+  - logback-classic
+  - :who: 
+    :why: 
+    :versions: []
+    :when: 2026-12-22 13:22:13.590751542 Z
+- - :unapprove
+  - jakarta.xml.bind-api
+  - :who: 
+    :why: 
+    :versions: []
+    :when: 2026-12-22 13:22:14.081830417 Z
+- - :unapprove
+  - jakarta.el
+  - :who: 
+    :why: 
+    :versions: []
+    :when: 2026-12-22 13:22:14.575116834 Z
+- - :unapprove
+  - jakarta.annotation-api
+  - :who: 
+    :why: 
+    :versions: []
+    :when: 2026-12-22 13:22:15.071701917 Z
