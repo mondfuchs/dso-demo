@@ -110,6 +110,19 @@ spec:
       volumeMounts:
         - mountPath: /tmp/trivycache/
           name: trivycache
+    - name: argocd
+      image: quay.io/argoproj/argocd:v3.6.7
+      imagePullPolicy: IfNotPresent
+      command:
+        - cat
+      tty: true
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 250m
+          memory: 256Mi
   volumes:
     - name: m2
       hostPath:
