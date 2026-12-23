@@ -113,6 +113,11 @@ spec:
     - name: argocd
       image: quay.io/argoproj/argocd:v3.6.7
       imagePullPolicy: IfNotPresent
+      securityContext:
+        runAsUser: 1000
+      env:
+        - name: HOME
+          value: /tmp
       command:
         - cat
       tty: true
@@ -123,7 +128,25 @@ spec:
         limits:
           cpu: 250m
           memory: 256Mi
+    - name: zap
+      image: zaproxy/zap-stable
+      imagePullPolicy: Always
+      command:
+        - cat
+      tty: true
+      resources:
+        requests:
+          cpu: 250m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 2Gi
+      volumeMounts:
+        - mountPath: /zap/wrk
+          name: zap-wrk
   volumes:
+    - name: zap-wrk
+      emptyDir: {}
     - name: m2
       hostPath:
         path: /tmp/.m2/
